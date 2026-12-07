@@ -1,6 +1,9 @@
 //  SHAHEN, A HEROS JOURNEY, BEWARE WHEN TO CLICK MOUSE AND CLICK SPACEBAR
 
-
+// moving character
+let x1 = 200;
+let y1 = 200;
+const speed = 2;
 
 // ship 
 let shipX = 0; 
@@ -8,6 +11,14 @@ let shipY = 300;
 let speedX = 2; 
 let speedY = 3; 
 
+// enemies
+let xPositions = [150, 250, 350, 450]
+let yPositions = [0, 0, 0, 0]
+let colors = ["blue", "orange", "green", "black"]
+
+let xPositions1 = [0, 0, 0, 0]
+let yPositions1 = [150, 250, 350, 450]
+let colors1 = ["green", "blue", "pink"]
 
 let img; 
 let img2; 
@@ -15,6 +26,7 @@ let img3;
 let img4;
 let img5; 
 let img6; 
+let rex; 
 let speedimg = 5; 
 let piglinx = 100
 let pigliny = 250
@@ -49,6 +61,7 @@ function preload(){
   img4 = loadImage("netherportal.png"); 
   img5 = loadImage("gold.png"); 
   img6 = loadImage("win.png"); 
+  rex = loadImage("rex.png")
 }
 
 
@@ -71,6 +84,9 @@ function draw() {
  }
  if (state === 3) {
   runScene3()
+ }
+ if (state === 4) {
+  runScene4()
  }
 }
 
@@ -145,9 +161,27 @@ if (state === 1){
 
 function runScene2(){
   background("maroon");
-image(img2, 25, 100, 200, 400)
-image(img3, piglinx, pigliny, 100, 100)
-image(img4, 250, 100, 200, 300)
+
+  // moving character
+  fill("white"); 
+  if (keyIsDown(LEFT_ARROW)) {
+    x1 -= speed;
+  }
+  if (keyIsDown(RIGHT_ARROW)) {
+    x1 += speed;
+  }
+  if (keyIsDown(UP_ARROW)) {
+    y1 -= speed;
+  }
+  if (keyIsDown(DOWN_ARROW)) {
+    y1 += speed;
+  }
+
+  circle(x1, y1, 40);
+
+//image(img2, 25, 100, 200, 400)
+image(img3, piglinx, pigliny, 150, 150)
+image(img4, 375, 300, 100, 175)
 
   // piglin
 if (piglinx > 500 || piglinx < 0) {
@@ -157,14 +191,29 @@ if (piglinx > 500 || piglinx < 0) {
       speedimg = 5;
   }
 
-  piglinx = piglinx + speedimg 
+  piglinx = piglinx + speedimg
 
   // message
  textSize(15);
- textFont("Times New Roman");
+ textFont("Verdana");
  fill(247, 255, 0);
-text("DANGER! CLICK TREE TO ESCAPE!! OR PIGLIN WILL CHASE YOU!!!", 10, 75);
+text("IMMINENT DEATH! DODGE OBSTACLES AND ENTER PORTAL", 10, 75);
+
+// shooting stars
+  for (let i = 0; i < xPositions.length; i++) {
+    fill(colors[i]);
+    circle(xPositions[i], yPositions[i], 50);
+    yPositions[i] += 1;
+
+
+    circle(xPositions1[i], yPositions1[i], 50);
+    xPositions1[i] += 1;
  }
+ //HOW CAN I GET IT TO CHANGE SCREENS WHEN ENTERING PORTAL
+ //HOW CAN I GET IT TO GO TO END SCREEN WHEN SOMETHING HITS ME
+ // HOW CAN I GET BALLS TO BE IMAGES
+ // EVERYTHING IN SCENE TO TO APPEAR 3 SECONDS LATE
+}
 
 function mousePressed(){
     state = state + 1;
@@ -199,5 +248,30 @@ if (winx > 450 || winx < 0) {
 
 function keyPressed () { 
 if (key === 'r')
-  state = 1
+  state = state + 1;
 }
+
+function runScene4(){
+  background("green");
+
+}
+
+function runScene4(){
+  background("black");
+image(rex, 130, 150, 200, 200);
+
+textSize(50);
+ textFont("Verdana");
+ fill("white");
+text("You Lost", 125, 100);
+
+textSize(40);
+ textFont("Verdana");
+ fill("white");
+text("Click on X to try again", 10, 450);
+}
+function keyPressed () { 
+if (key === 'r')
+  state = 1;
+}
+// WHY IS IT SKIPPING LAST SCENE
