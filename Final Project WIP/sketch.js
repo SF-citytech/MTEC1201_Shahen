@@ -1,8 +1,8 @@
 //  SHAHEN, A HEROS JOURNEY, BEWARE WHEN TO CLICK MOUSE AND CLICK SPACEBAR
 
 // moving character
-let x1 = 200;
-let y1 = 200;
+let x1 = 225;
+let y1 = 225;
 const speed = 2;
 
 // ship 
@@ -27,6 +27,10 @@ let img4;
 let img5; 
 let img6; 
 let rex; 
+let back;
+let fire; 
+let alien;
+let fireballs = [];
 let speedimg = 5; 
 let piglinx = 100
 let pigliny = 250
@@ -61,7 +65,10 @@ function preload(){
   img4 = loadImage("netherportal.png"); 
   img5 = loadImage("gold.png"); 
   img6 = loadImage("win.png"); 
-  rex = loadImage("rex.png")
+  rex = loadImage("rex.png");
+  back = loadImage("back.png");
+  fire = loadImage("fire.png");
+  alien = loadImage("alien.png");
 }
 
 
@@ -73,6 +80,12 @@ function setup() {
   y = 0;
   fontX = 25; 
   fontY = 250;
+  for(let i = 0; i < 4; i++) {
+    fireballs.push(new Fire(50 + i * 100, 100))
+  }
+  for(let i = 0; i < 4; i++) {
+    fireballs.push(new Fire(100, 50 + i * 100))
+  }
 }
 
 function draw() {
@@ -88,7 +101,11 @@ function draw() {
  if (state === 4) {
   runScene4()
  }
+  if (state === 5) {
+  runScene5()
+  }
 }
+
 
 function move() {
   shipX += speedX; 
@@ -111,6 +128,35 @@ function display() {
 }
 
 function runScene1() {
+background("black");
+textSize(15);
+ textFont("Verdana");
+ fill("white");
+text("You've been searching for this treasure for your entire life." , 10, 50);
+text("Like your father before you, and his father before him.", 10, 150);
+text("You've narrowed it down to one final location,", 50, 250);
+text("but you've heard the tales... tales of the beast.", 50, 350);
+text("Well, only one way to find out...", 90, 450);
+text("(Press X to enter)", 350, 475);
+}
+
+function keyPressed () { 
+if (key === 'x')
+  state = 2;
+if (key === 'r' && state > 3)
+  state = 1;
+}
+
+function mousePressed(){
+  if (state === 2) {
+    state = state + 1;
+  }
+  if (state === 5){
+  state = 1;
+}
+}
+
+function runScene2() {
    // background slide 1
 background(24, 13, 59);
 
@@ -151,19 +197,47 @@ bounce();
 display(); 
 }
 
-function keyPressed(){
-if (state === 1){
-  state = 2; 
-  print("NEW SCENE");
-}
-}
 
+function runScene3(){
+  background(back);
 
-function runScene2(){
-  background("maroon");
+ms = millis(); 
+ if (ms/ 1000 > 3) {
+  for(let i = 0; i < 4; i++) {
+    fireballs[i].show();
+    fireballs[i].moveY();
+if (abs(fireballs[i].y - y1) < 10 && abs(fireballs[i].x - x1) < 10) {
+      lose();
+    }
+
+  }
+  for(let i = 4; i < 8; i++) {
+    fireballs[i].show();
+    fireballs[i].moveX();
+    if (abs(fireballs[i].y - y1) < 10 && abs(fireballs[i].x - x1) < 10) {
+      lose();
+    }
+  }
+  image(img3, piglinx, pigliny, 150, 150)
+
+  // piglin
+if (piglinx > 500 || piglinx < 0) {
+    speedimg = - 1 * random(1, 5);
+    
+    if (speedimg > 10 || piglinx < 0) 
+      speedimg = 5;
+  }
+
+  piglinx = piglinx + speedimg
+ }
+
+  if (abs(x1 - 425) < 50 && abs(y1 - 375) < 50) {
+    win();
+  }
+  print(x1);
+  print(y1);
 
   // moving character
-  fill("white"); 
   if (keyIsDown(LEFT_ARROW)) {
     x1 -= speed;
   }
@@ -177,49 +251,27 @@ function runScene2(){
     y1 += speed;
   }
 
-  circle(x1, y1, 40);
-
-//image(img2, 25, 100, 200, 400)
-image(img3, piglinx, pigliny, 150, 150)
+  image(alien, x1, y1, 20, 20);
 image(img4, 375, 300, 100, 175)
-
-  // piglin
-if (piglinx > 500 || piglinx < 0) {
-    speedimg = - 1 * random(1, 5);
-    
-    if (speedimg > 10 || piglinx < 0) 
-      speedimg = 5;
-  }
-
-  piglinx = piglinx + speedimg
+//image(img2, 25, 100, 200, 400)
 
   // message
- textSize(15);
+ textSize(28);
  textFont("Verdana");
- fill(247, 255, 0);
-text("IMMINENT DEATH! DODGE OBSTACLES AND ENTER PORTAL", 10, 75);
-
-// shooting stars
-  for (let i = 0; i < xPositions.length; i++) {
-    fill(colors[i]);
-    circle(xPositions[i], yPositions[i], 50);
-    yPositions[i] += 1;
+ fill("white");
+text("IMMINENT DEATH", 100, 30);
+text("DODGE OBSTACLES", 90, 60);
+text("ENTER PORTAL USE ARROW KEYS", 5, 90);
 
 
-    circle(xPositions1[i], yPositions1[i], 50);
-    xPositions1[i] += 1;
  }
- //HOW CAN I GET IT TO CHANGE SCREENS WHEN ENTERING PORTAL
+
  //HOW CAN I GET IT TO GO TO END SCREEN WHEN SOMETHING HITS ME
- // HOW CAN I GET BALLS TO BE IMAGES
  // EVERYTHING IN SCENE TO TO APPEAR 3 SECONDS LATE
-}
 
-function mousePressed(){
-    state = state + 1;
-}
 
-function runScene3(){
+
+function runScene4(){
   background("green");
 
   fill(0, 239, 255); 
@@ -246,17 +298,8 @@ if (winx > 450 || winx < 0) {
 
 }
 
-function keyPressed () { 
-if (key === 'r')
-  state = state + 1;
-}
 
-function runScene4(){
-  background("green");
-
-}
-
-function runScene4(){
+function runScene5(){
   background("black");
 image(rex, 130, 150, 200, 200);
 
@@ -270,7 +313,44 @@ textSize(40);
  fill("white");
 text("Click on X to try again", 10, 450);
 }
-function keyPressed () { 
-if (key === 'r')
-  state = 1;
+
+
+function lose() {
+  state = 5; 
 }
+function win() {
+  state = 4;
+}
+
+
+class Fire {
+  constructor(tempX, tempY) {
+    this.x = tempX 
+    this.y = tempY
+  }
+  show(){
+    image(fire, this.x, this.y, 50, 50);
+  }
+  moveY(){
+// fireball
+  //  this.x += 1;
+   this.y += 1;
+  }
+  moveX(){
+    this.x += 1;
+  }
+  
+  
+  
+  
+  /*
+  collide(playerX, playerY) {
+    if (abs(this.x - playerX) < 10)  {
+        state = 5; 
+    }
+  }*/
+}
+
+// alien being ball
+// transitions dont work 
+// fix winning slide
